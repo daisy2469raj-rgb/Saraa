@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ELISYAN</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(to bottom, #fff6f9, #ffffff);
+    overflow-x: hidden;
+    scroll-snap-type: y mandatory;
+}
+
+/* 🌸 PETALS (SOFT LUXURY) */
+.petal {
+    position: fixed;
+    top: -10px;
+    width: 6px;
+    height: 6px;
+    background: #ffc0cb;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* 🌿 INTRO */
+.section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    scroll-snap-align: start;
+    position: relative;
+}
+
+/* LOGO */
+.logo {
+    font-size: 60px;
+    letter-spacing: 12px;
+    color: #c2185b;
+    opacity: 0;
+    animation: fadeIn 2s ease forwards;
+}
+
+/* 🌿 BRANCHES (SUBTLE) */
+.branch {
+    position: absolute;
+    width: 140px;
+    opacity: 0.2;
+}
+
+.top-left { top: 0; left: 0; }
+.top-right { top: 0; right: 0; transform: scaleX(-1); }
+
+/* 🫧 GLASS CARD */
+.card {
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 30px;
+    padding: 40px;
+    width: 75%;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    transition: 0.5s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+/* IMAGE */
+.card img {
+    width: 200px;
+    border-radius: 20px;
+}
+
+/* TEXT */
+.card h2 {
+    color: #c2185b;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #555;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌸 PETALS -->
+<script>
+for(let i=0;i<20;i++){
+    let p=document.createElement("div");
+    p.className="petal";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=(6+Math.random()*6)+"s";
+    document.body.appendChild(p);
+}
+</script>
+
+<!-- ✨ INTRO -->
+<section class="section">
+    <img src="https://png.pngtree.com/png-clipart/20221018/original/pngtree-green-leaf-branch-png-image_8699567.png" class="branch top-left">
+    <img src="https://png.pngtree.com/png-clipart/20221018/original/pngtree-green-leaf-branch-png-image_8699567.png" class="branch top-right">
+    <div class="logo">ELISYAN</div>
+</section>
+
+<!-- 👗 COLLECTIONS -->
+
+<section class="section">
+    <div class="card">
+        <img src="https://via.placeholder.com/200">
+        <div>
+            <h2>Kurtis</h2>
+            <p>Soft, flowing silhouettes crafted for quiet elegance.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="card">
+        <img src="https://via.placeholder.com/200">
+        <div>
+            <h2>Tops</h2>
+            <p>Refined essentials with a modern feminine edge.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="card">
+        <img src="https://via.placeholder.com/200">
+        <div>
+            <h2>Gowns</h2>
+            <p>Dreamlike pieces that move like poetry.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="card">
+        <img src="https://via.placeholder.com/200">
+        <div>
+            <h2>Denim</h2>
+            <p>Structured luxury with effortless confidence.</p>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
